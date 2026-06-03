@@ -18,6 +18,22 @@ Hallazgo Clave: El modelo seleccionado como el mejor logró un F1-Score final co
 
 Narrativa Completa: La técnica de remuestreo utilizada, la comparación de modelos, el análisis de la Curva ROC y la interpretación detallada de los resultados están explicados paso a paso en celdas Markdown dentro del archivo notebook.ipynb.
 
+### Métricas de Rendimiento y Evaluación Visual
+
+Evaluamos múltiples algoritmos aplicando técnicas de balanceo de clases (Upsampling) para corregir el desequilibrio severo del dataset. Los resultados finales en el conjunto de prueba consolidaron al Bosque Aleatorio como el mejor modelo:
+
+| Modelo | Estrategia de Clase | F1-Score | AUC-ROC |
+| :--- | :--- | :---: | :---: |
+| Regresión Logística | Con Balanceo | 0.48 | 0.77 |
+| **Bosque Aleatorio (Final)** | **Con Upsampling** | **0.58** | **0.84** |
+
+#### Evaluación de la Discriminación del Modelo (Curva ROC)
+Para validar la robustez de las clasificaciones probabilísticas, mapeamos la relación entre la sensibilidad y la especificidad del modelo final:
+
+![Curva ROC BetaBank](curva_roc_betabank.png)
+
+*Nota: Con un AUC-ROC de 0.84, el modelo demuestra una capacidad sobresaliente para distinguir correctamente entre los clientes estables y aquellos con alta probabilidad de abandonar la entidad bancaria.*
+
 Stack Tecnológico
 
 Lenguaje: Python
